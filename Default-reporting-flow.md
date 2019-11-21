@@ -16,6 +16,4 @@ Method to finish `TestItem`:
 
 This method accepts `Maybe<String>` containing `TestItem#id` to send request to the Report Portal instance.  
   
-During tests execution configured Report Portal agent invokes methods for `TestItem` creation on the `Suite, Test, Test method, etc.` start event and holds received `Maybe<String>` with `TestItem#id` in the context (depends on test framework). On finish event stored `Maybe<String>` is retrieved from the context and method to finish `TestItem` is invoked.  
-  
-
+During tests execution configured Report Portal agent invokes methods for `TestItem` creation on the `Suite, Test, Test method, etc.` start event and holds received `Maybe<String>` with `TestItem#id` in the context (depends on test framework). On finish event stored `Maybe<String>` is retrieved from the context and method to finish `TestItem` is invoked.
