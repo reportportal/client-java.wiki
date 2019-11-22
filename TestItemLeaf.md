@@ -23,7 +23,7 @@ These fields are mandatory. Field `parentId` is required for accessing ancestor 
     public Maybe<String> getParentId() {
 			return parentId;
 		}
-Field `finishResponse` contains `Maybe<OperationCompletionRS>` with response message of successfully finished `TestItem` that should be initialized after calling [finish test item method](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/Launch.java#L80) by agent and required to provide correct finish `TestItem` requests order (using [ItemTreeReporter](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/ItemTreeReporter.java)):
+Field `finishResponse` contains `Maybe<OperationCompletionRS>` with response message of successfully finished `TestItem` that should be initialized after calling [finish test item method](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/Launch.java#L80) by agent and required to provide correct finish `TestItem` requests order (using [ItemTreeReporter](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/ItemTreeReporter.java) ([wiki](https://github.com/reportportal/client-java/wiki/Item-tree-reporter))):
 
     @Nullable
     private Maybe<OperationCompletionRS> finishResponse;    
