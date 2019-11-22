@@ -1,6 +1,6 @@
 ## Test item tree  
   
-`TestItemTree` is a core element for callback reporting. It contains `Launch` reference:
+[TestItemTree](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java) is a core element for callback reporting. It contains `Launch` reference:
 
     private Maybe<String> launchId
 
