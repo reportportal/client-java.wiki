@@ -3,8 +3,8 @@
   * [[Callback reporting usefulness]]
   * [[Supported agents]]
   * [[Test item tree]]
-  * [[ItemTreeKey]]
-  * [[TestItemLeaf]]
+  * [[Item tree key]]
+  * [[Test item leaf]]
   * [[Item tree reporter]]
   * [[Examples]]
 
