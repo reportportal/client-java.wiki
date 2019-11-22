@@ -1,6 +1,6 @@
 ## Item tree reporter
   
-[ItemTreeReporter](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/ItemTreeReporter.java) is required for sending requests to the Report Portal instance right from the test context using [TestItemTree](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/ItemTreeReporter.java) content.  
+[ItemTreeReporter](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/ItemTreeReporter.java) is required for sending requests to the Report Portal instance right from the test context using [TestItemTree](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java)([wiki](https://github.com/reportportal/client-java/wiki/Test-item-tree)) content.  
   
 Method for new `TestItem` under the provided `TestItemLeaf's` parent creation:
 
