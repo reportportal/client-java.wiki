@@ -1,6 +1,6 @@
 ## ItemTreeKey
 
-[ItemTreeKey](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java#L74) is a key for [TestItemTree](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java) `TestItems` mapping. It contains `name` and `hash` fields:
+[ItemTreeKey](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java#L74) is a key for [TestItemTree](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java#L35)([wiki](https://github.com/reportportal/client-java/wiki/Test-item-tree)) and [TestItemLeaf](https://github.com/reportportal/client-java/blob/item-ids-holding-impl/src/main/java/com/epam/reportportal/service/tree/TestItemTree.java#L144)()[wiki](https://github.com/reportportal/client-java/wiki/TestItemLeaf) items mapping. It contains `name` and `hash` fields:
 
     private final String name;
     private final int hash;
