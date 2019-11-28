@@ -7,6 +7,9 @@
   * [[Test item leaf]]
   * [[Item tree reporter]]
   * [[Examples]]
+* Test item attributes
+  * [[Test item attributes]]
+  * [[Test item attributes examples]]
 * Test case ID
   * [[Test case ID]]
   * [[Test case ID Key]]
