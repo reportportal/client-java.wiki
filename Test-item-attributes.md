@@ -10,4 +10,6 @@ There are [@Attribute](https://github.com/reportportal/client-java/blob/develop/
   
 `@MultiValueAttribute` annotation is required for multiple attributes with the same `key` and different `values` creation. This annotation is used to simplify creation of multiple attribute with the same `key` (Instead of multiple `@Attribute` annotations only one `@MultiValueAttribute` annotation is required). It also contains `Boolean` field `isNullKey` to declare whether provided `key` should be `NULL` or not.  
   
-All these annotations should be put inside [@Attributes](https://github.com/reportportal/client-java/blob/develop/src/main/java/com/epam/reportportal/annotations/attribute/Attributes.java) annotation that is parsed using [AttributeParser method](https://github.com/reportportal/client-java/blob/develop/src/main/java/com/epam/reportportal/utils/AttributeParser.java#L80)
+All these annotations should be put inside [@Attributes](https://github.com/reportportal/client-java/blob/develop/src/main/java/com/epam/reportportal/annotations/attribute/Attributes.java) annotation that is parsed using [AttributeParser method](https://github.com/reportportal/client-java/blob/develop/src/main/java/com/epam/reportportal/utils/AttributeParser.java#L80).  
+  
+Test methods should be marked with `@Attributes` annotation with provided values so java-agent will retrieve method's annotation during execution and pass it into the `AttributeParser`.
