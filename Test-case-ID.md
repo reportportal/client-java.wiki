@@ -13,16 +13,16 @@
 It contains `value` and `parametrized` fields. 
 ```java
 
-	@TestCaseId(parameterized = true)
-	public void I_wait(int hours) {
-		belly.wait(hours);	
-	}
-
-	@TestCaseId(value = "EPMRPP333") #or
-        @TestCaseId("10.15.23.9")
-	public void my_belly_should_growl() {
-		assertTrue(belly.growl());
-        }
+  @TestCaseId(parameterized = true)
+  public void I_wait(int hours) {
+     belly.wait(hours);	
+  }
+  
+  @TestCaseId(value = "EPMRPP333") #or
+  @TestCaseId("10.15.23.9")
+  public void my_belly_should_growl() {
+      assertTrue(belly.growl());
+  }
 ```
 
 Field `value` of type `String` allows to explicitly provide `Test case ID` for a test method/case.
