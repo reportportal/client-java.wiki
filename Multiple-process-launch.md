@@ -12,4 +12,38 @@ These properties are responsible for the feature control in the `reportportal.pr
 | rp.client.join.file.wait.timeout.ms | Integer | 60000             | A synchronization file wait timeout in milliseconds. |
 
 # Implementation logic
+## Sequence diagram
+```sequence
+title Parallel run locking
 
+Thread 1->reportportal.sync:Create+Write
+Thread 1<--reportportal.sync: File lock
+Thread 1->reportportal.lock:Create+Write
+Thread 1<--reportportal.lock: File lock
+Thread 2-#redxreportportal.sync:Create+Write\n\nerror: File already exists
+Thread 1->Thread 1: Generate UUID
+Thread 2->Thread 2: Poll 'reportportal.sync'
+Thread 1->reportportal.sync:File clean
+Thread 1->reportportal.sync:Write Launch / Thread UUID
+Thread 1<--reportportal.sync:Release lock
+Thread 2->reportportal.sync: Write lock
+Thread 2<--reportportal.sync: File lock
+Thread 2<--reportportal.sync:Read Launch UUID
+Thread 2->reportportal.sync:Write Thread ID
+Thread 2<--reportportal.sync: Release lock
+rbox over Thread 2,Thread 1: Launch passed
+Thread 1->reportportal.sync:Write lock
+Thread 2-#redxreportportal.sync:Write lock\n\nerror: File already locked
+Thread 2->Thread 2: Poll 'reportportal.sync'
+Thread 1->reportportal.sync:Remove self Thread ID
+Thread 1<--reportportal.sync:Release lock
+Thread 1<--reportportal.lock:Release lock
+Thread 1->reportportal.lock:Remove file
+Thread 2->reportportal.sync: Write lock
+Thread 2->reportportal.sync:Remove self Thread ID
+alt There are no Thread IDs left
+Thread 2->reportportal.sync: Remove file
+else Still contains other Thread IDs
+Thread 2<--reportportal.sync: Release lock
+end
+```
