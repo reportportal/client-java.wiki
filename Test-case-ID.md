@@ -31,7 +31,7 @@ In case when a test method is a parametrized one, `parametrized` field should be
 
 In case when a `Test case ID` is not provided by user it will be generated automatically. Algorithm of `Test case ID` auto-generation based on a `hashCode` of a test method `codeRef`(location in a code) and test method arguments.  
 
-For example, `testCaseId="ID123", expected=2, evaluated=2`:
+For example, with arguments - `testCaseId="ID123", expected=2, evaluated=2`:
 
 ```java
   //result: testCaseId="ID123" hash=69491511
