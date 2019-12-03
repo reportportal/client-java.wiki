@@ -1,5 +1,5 @@
 # Overview
-Starting version 5 Report Portal Client supports multi-process launch enabled by default. The feature joins reporting from every Report Portal Client running on a single physical or virtual machine into one launch. The feature uses file system to synchronize.
+Starting version 5 Report Portal Client supports multi-process launch **enabled by default**. The feature joins reporting from every Report Portal Client running on a single physical or virtual machine into one launch. The feature uses file system to synchronize.
 
 # Configuration
 These properties are responsible for the feature control in the `reportportal.properties` file. All of the are optional, so that means if a client doesn't find them it will use default values. The feature is enabled by default.
