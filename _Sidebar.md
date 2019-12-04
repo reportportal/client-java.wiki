@@ -7,6 +7,8 @@
   * [[Test item leaf]]
   * [[Item tree reporter]]
   * [[Examples]]
+* Nested steps
+  * [[Nested steps]]
 * Test item attributes
   * [[Test item attributes]]
   * [[Test item attributes examples]]
