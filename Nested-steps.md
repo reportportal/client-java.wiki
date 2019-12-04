@@ -37,7 +37,7 @@ Let's pretend we have a test for some products ordering flow:
 
 ```
 
-Results on the Report Portal page:  
+After running this method with our listener we have next results on the Report Portal page:  
 
 ![logs](https://github.com/reportportal/examples-java/blob/nested-steps-example/example-testng-logback/src/main/resources/results/nested_steps_1.png)  
 
