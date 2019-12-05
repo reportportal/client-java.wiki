@@ -9,6 +9,7 @@
   * [[Examples]]
 * Nested steps
   * [[Nested steps]]
+  * [[Step template and step template config]]
 * Test item attributes
   * [[Test item attributes]]
   * [[Test item attributes examples]]
