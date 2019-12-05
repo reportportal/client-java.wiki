@@ -79,6 +79,18 @@ We can also convert collections:
 ```
 
 In this method we retrieve `name` value for each element of `items` field. We have only one `Item` inside `items` field with `name`="ball" so resulted `Step` value will be:**"Check container - [ball]"**.  
+  
+If we need an original method name in the resulted `Step` value we can specify predefined pattern=`{method}`.  
+  
+[@StepTemplateConfig](https://github.com/reportportal/client-java/blob/master/src/main/java/com/epam/reportportal/annotations/StepTemplateConfig.java) is required for resulted `Step` value formatting. You can set [delimiters, start symbol, end symbol] for `Arrays` and `Collections` which values should be converted to resulted `Step` value. To prevent collisions of method parameter with name="method" with default `{method}` pattern you can define your own pattern using `methodNameTemplate` field in the `StepTemplateConfig`:
 
+```java
+        @Step(value = "My {method} explanation using test method - {m}", templateConfig = @StepTemplateConfig(methodNameTemplate = "m"))
+	private void checkMethod(String method) {
+
+	}
+```  
+
+Resulted `Step` value will be:**"My Bubble sorting explanation using test method - checkMethod"**.
 
 
