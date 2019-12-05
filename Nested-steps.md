@@ -109,8 +109,6 @@ Pretty much stuff with different logic is included in the one single test method
 
 Much better, but result on the Report Portal looks the same. So we grouped our logic by methods but we cannot see our grouping on the view. That's a problem. And we can solve it using [@Step annotation](https://github.com/reportportal/client-java/blob/master/src/main/java/com/epam/reportportal/annotations/Step.java).  
   
-------- Annotation description --------  
-
 In Report Portal `Step` is a `TestItem` without statistics that required for splitting large test methods on multiple parts to provide clear and concise view for them. `Steps` have flexible structure and can be put under other `Steps`. `@Step` annotation consists of 4 fields:  
 
 ```java
@@ -135,7 +133,9 @@ Field `value` of type `String` is required for `TestItem` name creation using st
 
 Field `description` of type `String` contains `TestItem` description value.  
 Field `isIgnored` of type `boolean` allows to enable/disable `Step` handling for the current method.  
-Field `templateConfig` contains [@StepTemplateConfig annotation](https://github.com/reportportal/client-java/blob/master/src/main/java/com/epam/reportportal/annotations/StepTemplateConfig.java) and required for resulted value template configuration.
+Field `templateConfig` contains [@StepTemplateConfig annotation](https://github.com/reportportal/client-java/blob/master/src/main/java/com/epam/reportportal/annotations/StepTemplateConfig.java) and required for resulted value template configuration.  
+
+You can check out [Step template and step template config guide](https://github.com/reportportal/client-java/wiki/Step-template-and-step-template-config) to understand template building patterns.  
   
 So now we can update our test with `@Step` annotation and get a view that matches with our grouping:  
 
