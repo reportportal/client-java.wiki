@@ -13,6 +13,9 @@ The feature is enabled by default.
 | rp.client.join.sync.file.name       | String  | reportportal.sync | A name of a launch ID synchronization file, can be an absolute path. Each client waits for a lock on that file to get a launch ID (first line) and write its own ID to the end of the file. |
 | rp.client.join.file.wait.timeout.ms | Integer | 60000             | A synchronization file wait timeout in milliseconds. |
 
+# Limitations
+1. The functionality does not work under WSL (Windows Subsystem for Linux). It looks like two separate processes have their own representation of file-system during runs, which synchronize only after processes exit. All of them count itself as a primary process.
+
 # Implementation logic
 ## Sequence diagram
 ```sequence
