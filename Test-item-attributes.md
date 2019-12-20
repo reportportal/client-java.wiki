@@ -61,8 +61,10 @@ Result:
 	}
 ```
 
-Result:
-![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fourth.png)-![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fifth.png) 
+Result with key:
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fourth.png)
+Result without key:
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fifth.png) 
 
 Test methods should be marked with `@Attributes` annotation with provided values so java-agent will retrieve method's annotation during execution and pass it into the `AttributeParser`.  
   
