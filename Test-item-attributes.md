@@ -52,4 +52,15 @@ All these annotations should be put inside [@Attributes](https://github.com/repo
 	}
 ```
   
-Test methods should be marked with `@Attributes` annotation with provided values so java-agent will retrieve method's annotation during execution and pass it into the `AttributeParser`.
+Test methods should be marked with `@Attributes` annotation with provided values so java-agent will retrieve method's annotation during execution and pass it into the `AttributeParser`.  
+  
+You can combine multiple types of attributes within one `@Attributes` annotation:
+
+```java
+        @Test
+	@Attributes(attributes = { @Attribute(key = "key1", value = "value1"),
+			@Attribute(key = "key2", value = "value2") }, multiKeyAttributes = { @MultiKeyAttribute(keys = { "k1", "k2" }, value = "v") })
+	public void sixth() {
+		Assert.assertEquals(1, 1);
+	}
+```
