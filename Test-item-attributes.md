@@ -11,6 +11,9 @@ All these annotations should be put inside [@Attributes](https://github.com/repo
 		Assert.assertEquals(1, 1);
 	}
 ```
+
+Result:
+
   
 `@Attribute` annotation is required for attribute creation with both `key` and `value` specified.  
   
@@ -23,6 +26,8 @@ All these annotations should be put inside [@Attributes](https://github.com/repo
 		Assert.assertEquals(1, 1);
 	}
 ```
+
+Result:
   
 `@MultiKeyAttribute` annotation is required for multiple attributes with the same `value` and different `keys` creation. This annotation is used to simplify creation of multiple attribute with the same `value` (Instead of multiple `@Attribute` annotations only one `@MultiKeyAttribute` annotation is required).  
 
@@ -33,6 +38,8 @@ All these annotations should be put inside [@Attributes](https://github.com/repo
 		Assert.assertEquals(1, 1);
 	}
 ```
+
+Result:
   
 `@MultiValueAttribute` annotation is required for multiple attributes with the same `key` and different `values` creation. This annotation is used to simplify creation of multiple attribute with the same `key` (Instead of multiple `@Attribute` annotations only one `@MultiValueAttribute` annotation is required). It also contains `Boolean` field `isNullKey` to declare whether provided `key` should be `NULL` or not.  
 
@@ -51,6 +58,8 @@ All these annotations should be put inside [@Attributes](https://github.com/repo
 		Assert.assertEquals(1, 1);
 	}
 ```
+
+Result:
   
 Test methods should be marked with `@Attributes` annotation with provided values so java-agent will retrieve method's annotation during execution and pass it into the `AttributeParser`.  
   
@@ -64,3 +73,5 @@ You can combine multiple types of attributes within one `@Attributes` annotation
 		Assert.assertEquals(1, 1);
 	}
 ```
+
+Result:
