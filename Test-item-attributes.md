@@ -62,7 +62,7 @@ Result:
 ```
 
 Result with key:
-![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fourth.png)
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fourth.png)  
 Result without key:
 ![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fifth.png) 
 
