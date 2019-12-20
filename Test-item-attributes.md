@@ -13,7 +13,7 @@ All these annotations should be put inside [@Attributes](https://github.com/repo
 ```
 
 Result:
-
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/first.png)
   
 `@Attribute` annotation is required for attribute creation with both `key` and `value` specified.  
   
@@ -28,6 +28,7 @@ Result:
 ```
 
 Result:
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/second.png)
   
 `@MultiKeyAttribute` annotation is required for multiple attributes with the same `value` and different `keys` creation. This annotation is used to simplify creation of multiple attribute with the same `value` (Instead of multiple `@Attribute` annotations only one `@MultiKeyAttribute` annotation is required).  
 
@@ -40,7 +41,8 @@ Result:
 ```
 
 Result:
-  
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/third.png)  
+
 `@MultiValueAttribute` annotation is required for multiple attributes with the same `key` and different `values` creation. This annotation is used to simplify creation of multiple attribute with the same `key` (Instead of multiple `@Attribute` annotations only one `@MultiValueAttribute` annotation is required). It also contains `Boolean` field `isNullKey` to declare whether provided `key` should be `NULL` or not.  
 
 ```java
@@ -60,7 +62,8 @@ Result:
 ```
 
 Result:
-  
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fourth.png) ![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/fifth.png) 
+
 Test methods should be marked with `@Attributes` annotation with provided values so java-agent will retrieve method's annotation during execution and pass it into the `AttributeParser`.  
   
 You can combine multiple types of attributes within one `@Attributes` annotation:
@@ -75,3 +78,4 @@ You can combine multiple types of attributes within one `@Attributes` annotation
 ```
 
 Result:
+![](https://github.com/reportportal/examples-java/blob/attributes-examples-update/example-testng-logback/screenshots/sixth.png)
