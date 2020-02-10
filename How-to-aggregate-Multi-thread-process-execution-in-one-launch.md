@@ -17,6 +17,11 @@ The feature is enabled by default.
 1. The functionality does not work under WSL (Windows Subsystem for Linux). It looks like two separate processes have their own representation of file-system during runs, which synchronize only after processes exit. All of them count itself as a primary process.
 
 # Implementation logic
+## Description
+ReportPortal client creates two files using `rp.client.join.lock.file.name` (lock file) property and  `rp.client.join.sync.file.name` (sync file) property. Which actually might be file system paths. The first process, which will be able to lock on Sync and Lock file count itself as 'primary' process and writes self UUID into Sync file (overrides if it already exists). After that Primary process releases Sync file but continues hold Lock file to not allow any other become primary. All other (secondary) processes which were unable to obtain lock on Lock file use Sync as Launch UUID source. 
+
+Additionally each Secondary writes self UUID into Sync file and deletes it after it is finished. The last Secondary process left deletes Sync file.
+
 ## Sequence diagram
 ```sequence
 title Parallel run locking
