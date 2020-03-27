@@ -48,16 +48,14 @@ For example, with arguments - `testCaseId="ID123", expected=2, evaluated=2`:
   } 
 ```
 
-Evaluated `Test case ID` is split on `testCaseId` and `testCaseHash` fields in a request body:
+Evaluated `Test case ID` is set as `testCaseId` field in a request body:
 
 ```json
    {
      ...
-     "testCaseId":"providedId",
-     "testCaseHash":1111111,
+     "testCaseId":"providedId"
      ...
    }
 ``` 
 
-`TestCaseId` contains explicit/generated value and will be displayed in the Report Portal, `testCaseHash` will be used in business logic operations (history view) to improve performance. 
-
+`TestCaseId` contains explicit/generated value and will be displayed in the Report Portal, `testCaseHash` will be generated on server side based on `testCaseId` and used in business logic operations (history view) to improve performance. 
