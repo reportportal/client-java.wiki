@@ -19,7 +19,7 @@ Field `value` of type `String` allows to explicitly provide `Test case ID` for a
   }
 ```
 
-In case when a test method is a parametrized one, `parametrized` field can be set to `true` and one or more of the method parameters can be marked by [Test case id Key](https://github.com/reportportal/client-java/wiki/Test-case-ID-Key). In that case other parameters  will be ignored.
+In case when a test method is a parametrized one, `parametrized` field can be set to `true` and one or more of the method parameters can be marked by [Test case id Key](https://github.com/reportportal/client-java/wiki/Test-case-ID-Key). In that case only marked parameters will be used for Test Case ID generation and other parameters will be ignored.
 
 ```java
   @TestCaseId(parametrized = true)
