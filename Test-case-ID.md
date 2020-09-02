@@ -19,7 +19,7 @@ Field `value` of type `String` allows to explicitly provide `Test case ID` for a
   }
 ```
 
-In case when a test method is a parametrized one, `parametrized` field should be set to `true` and one of the method parameters should be marked by [Test case id Key](https://github.com/reportportal/client-java/wiki/Test-case-ID-Key). In that case explicit `values`  will be ignored.
+In case when a test method is a parametrized one, `parametrized` field can be set to `true` and one or more of the method parameters can be marked by [Test case id Key](https://github.com/reportportal/client-java/wiki/Test-case-ID-Key). In that case other parameters  will be ignored.
 
 ```java
   @TestCaseId(parametrized = true)
@@ -29,21 +29,35 @@ In case when a test method is a parametrized one, `parametrized` field should be
   } 
 ```
 
-In case when a `Test case ID` is not provided by user it will be generated automatically. Algorithm of `Test case ID` auto-generation based on a `hashCode` of a test method `codeRef`(location in a code) and test method arguments.  
+In case when a `Test case ID` is not provided by user it will be generated automatically. Algorithm of `Test case ID` auto-generation based on a test method `codeRef`(location in a code) and test method arguments.  
 
 For example, with arguments - `testCaseId="ID123", expected=2, evaluated=2`:
 
 ```java
-  //result: testCaseId="ID123" hash=69491511
+  //result: testCaseId="ID123"
   @TestCaseId(parametrized = true)
   @Test(dataProvider = "numbersProvider")
   public void parametrizedTestWithKey(@TestCaseIdKey String testCaseId, Integer expected, Integer evaluated) {
     ...
   } 
 
-  //result: testCaseId="com.epam.reportportal.example.testng.logback.annotated.TestCaseIdTest.parametrizedTestWithKey[ID123, 2, 2]" hash=2100793217
+  //result: testCaseId="com.epam.reportportal.example.testng.logback.annotated.TestCaseIdTest.parametrizedTestWithKey[ID123, 2, 2]"
   @Test(dataProvider = "numbersProvider")
   public void parametrizedTestWithKey(String testCaseId, Integer expected, Integer evaluated) {
+    ...
+  }
+
+  //result: testCaseId="My Test Case ID[ID123, 2, 2]"
+  @TestCaseId("My Test Case ID", parametrized = true)
+  @Test(dataProvider = "numbersProvider")
+  public void parametrizedTestWithKey(String testCaseId, Integer expected, Integer evaluated) {
+    ...
+  } 
+
+  //result: testCaseId="My Test Case ID[ID123]"
+  @TestCaseId("My Test Case ID", parametrized = true)
+  @Test(dataProvider = "numbersProvider")
+  public void parametrizedTestWithKey(@TestCaseIdKey String testCaseId, Integer expected, Integer evaluated) {
     ...
   } 
 ```
