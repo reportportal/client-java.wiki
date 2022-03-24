@@ -41,6 +41,10 @@ In maven required configuration a little lengthy, since you need to specify depe
     <artifactId>example-steps</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <properties>
+        <aspectj.version>1.9.8</aspectj.version>
+    </properties>
+    
     <dependencies>
         <dependency>
             <groupId>com.epam.reportportal</groupId>
@@ -66,7 +70,7 @@ In maven required configuration a little lengthy, since you need to specify depe
                     <dependency>
                         <groupId>org.aspectj</groupId>
                         <artifactId>aspectjweaver</artifactId>
-                        <version>1.9.8</version>
+                        <version>${aspectj.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
