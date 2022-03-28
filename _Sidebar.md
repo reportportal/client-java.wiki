@@ -8,7 +8,7 @@
   * [[Item tree reporter]]
   * [[Examples]]
 * Nested steps
-  * [[Nested steps]]
+  * [[What is Nested steps]]
   * [[Step template and step template config]]
 * Test item attributes
   * [[Test item attributes]]
