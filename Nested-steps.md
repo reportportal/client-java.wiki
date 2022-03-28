@@ -1,9 +1,7 @@
-# Nested steps in java agents
-
-## Preconditions
+# Preconditions
 Nested steps are implemented in a way to be suitable for any Report Portal java agent. But they use AspectJ to catch `@Step` annotation
 during the test runtime. AspectJ requires to be configured. Here are the most common ways to do this.
-### Plain Java
+## Plain Java
 If you run your tests in plain java command-line you need to download AspectJ Weaver jar file somewhere to your machine and specify
 `-javaagent:/path/to/aspectjweaver-1.9.8.jar` JVM arg. Along with that you should keep Report Portal Agent dependencies somewhere in your
 classpath.
@@ -11,7 +9,7 @@ E.G.:
 ```shell
 java -javaagent:/path/to/aspectjweaver-1.9.8.jar -jar testng-tests-1.0.0-SNAPSHOT.jar /path/to/SuteXmlFile.xml
 ```
-### Gradle
+## Gradle
 In gradle it's pretty simple to add AspectJ support to your test. You just need to specify the dependency and add some initialization logic
 into your test task.
 
@@ -29,7 +27,7 @@ test {
 }
 ```
 
-### Maven
+## Maven
 In maven required configuration a little lengthy, since you need to specify dependencies and a test plugin:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -79,7 +77,7 @@ In maven required configuration a little lengthy, since you need to specify depe
 </project>
 ```
 
-## What's that
+# What is Nested Steps
 Nested steps is a common way to group your test logs into small described pieces. Here is how one of our internal test looks like:
 ![nested_steps](https://user-images.githubusercontent.com/4364466/159941652-363622e9-e710-4722-89bb-de674ddcef6c.png)
 
