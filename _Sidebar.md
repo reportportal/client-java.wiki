@@ -8,7 +8,7 @@
   * [[Item tree reporter]]
   * [[Examples]]
 * Nested steps
-  * [[What is Nested steps]]
+  * [What is Nested steps](https://github.com/reportportal/client-java/wiki/Nested-steps)
   * [[Step template and step template config]]
 * Test item attributes
   * [[Test item attributes]]
