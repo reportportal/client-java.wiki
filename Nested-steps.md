@@ -220,6 +220,12 @@ Field `description` of type `String` contains `TestItem` description value.
 Field `isIgnored` of type `boolean` allows to enable/disable `Step` handling for the current method.  
 Field `templateConfig` contains [@StepTemplateConfig annotation](https://github.com/reportportal/client-java/blob/master/src/main/java/com/epam/reportportal/annotations/StepTemplateConfig.java) and required for resulted value template configuration.
 
+Templates have two special references: `method` and `this`.
+* `method` - is a reference on the current method name
+* `this` - is a reference on the object in which context the step was invoked.
+
+It is also possible to refer inner fields with dots (`.`). E.G. `{this.field.innerValue}`.
+
 You can check out [Step template and step template config guide](https://github.com/reportportal/client-java/wiki/Step-template-and-step-template-config) to understand template building patterns.
 
 So now we can update our test with `@Step` annotation and get a view that matches with our grouping:
